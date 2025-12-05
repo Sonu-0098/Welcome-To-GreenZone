@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Services — BMI & Vitamin Advisor</title>
+
+<style>
+  :root{
+    --bg: linear-gradient(135deg,#6ab7ff,#a46bff);
+    --card: #ffffffee;
+    --accent: #5a2dff;
+    --radius: 14px;
+    --shadow: 0 12px 30px rgba(12,40,80,0.12);
+  }
+
+  *{
+    box-sizing:border-box;
+    font-family:Inter,Arial,sans-serif;
+  }
+
+  body{
+    margin:0;
+    padding:24px;
+    background:var(--bg);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .container{
+    width:100%;
+    max-width:1000px;
+    background:var(--card);
+    padding:28px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+
+  h1{
+    text-align:center;
+    margin:0;
+    color:var(--accent);
+  }
+
+  p.subtitle{
+    text-align:center;
+    margin-top:6px;
+    color:#556;
+  }
+
+  .services-grid{
+    margin-top:32px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:22px;
+  }
+
+  .card{
+    background:#fff;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    transition:0.3s;
+  }
+
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 28px rgba(0,0,0,0.12);
+  }
+
+  .icon{
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    background:#ecebff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:12px;
+    font-size:24px;
+    color:var(--accent);
+  }
+
+  h3{
+    margin:0;
+    color:#333;
+    font-size:1.1rem;
+  }
+
+  p{
+    font-size:0.95rem;
+    color:#555;
+    margin-top:6px;
+  }
+
+  .btn{
+    margin-top:12px;
+    display:inline-block;
+    padding:10px 14px;
+    background:var(--accent);
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-size:14px;
+  }
+
+  .btn:hover{
+    background:#4620d8;
+  }
+
+  .back{
+    display:inline-block;
+    margin-top:26px;
+    background:#2b8aef;
+    padding:10px 14px;
+    text-decoration:none;
+    color:white;
+    border-radius:8px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Our Services</h1>
+  <p class="subtitle">Tools and features we provide to keep your health on track.</p>
+
+  <div class="services-grid">
+
+    <!-- Service 1 -->
+    <div class="card">
+      <div class="icon">🧮</div>
+      <h3>BMI Calculation</h3>
+      <p>Accurate BMI calculator based on height and weight, suitable for all age groups up to 100 years.</p>
+      <a href="index.html" class="btn">Use Now</a>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="card">
+      <div class="icon">💊</div>
+      <h3>Vitamin & Mineral Guide</h3>
+      <p>Get category-wise vitamin and mineral suggestions based on your BMI range.</p>
+      <a href="bmi.html" class="btn">Check Your BMI</a>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="card">
+      <div class="icon">📘</div>
+      <h3>RDA Information</h3>
+      <p>Learn Recommended Dietary Allowance (RDA) and daily nutrient needs with simple explanations.</p>
+      <a href="about.html" class="btn">Learn More</a>
+    </div>
+
+    <!-- Service 4 -->
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Health Insights</h3>
+      <p>We offer clear health insights, simple explanations, and future AI-based recommendations.</p>
+      <a href="#" class="btn">Coming Soon</a>
+    </div>
+
+    <!-- Service 5 -->
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3>AI Recommendations</h3>
+      <p>Future update: AI-driven diet suggestions based on BMI, lifestyle and vitamin statistics.</p>
+      <a href="#" class="btn">Coming Soon</a>
+    </div>
+
+  </div>
+
+  <a href="index.html" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

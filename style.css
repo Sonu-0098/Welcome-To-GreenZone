@@ -1,0 +1,83 @@
+*{
+    padding: 0; margin: 0;
+    box-sizing: border-box;
+    font-family: sans-serif, Arial, Helvetica, sans-serif;
+}
+
+html, body{
+    background: linear-gradient(136deg, #6ab7ff, #a46bff);
+}
+
+:root{
+    height: 100%; 
+    background: linear-gradient(136deg, #6ab7ff, #a46bff);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.header{
+    width: 100%;
+    height: auto;
+    padding-right: 2%;
+    padding-left: 1.2%;
+    box-shadow: 0 -14px 63px black;
+    border-radius: 0 0px 60px 60px;
+    
+}
+
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0px;
+}
+
+.list li, a{
+    text-decoration: none;
+    display: inline-block;
+    font-size: 20px;
+    font-weight: bold;
+    /*margin: 0 10px;*/
+    border-radius: 60px;
+    padding: 10px 10px;
+    box-shadow: 7px 9px 16px black;
+}
+
+.list li a:hover{
+    background-color: rgb(105, 136, 221);
+}
+
+.text{
+    text-align: center;
+    margin-top: 8%;
+    margin-right: 2%;
+    margin-left: 2%;
+    width: auto;
+    font-size: 42px;
+    line-height: 90px;
+}
+
+sup{
+    color: red;
+    font-size: 70px;
+}
+
+span{
+    color: rgb(7, 67, 7);
+}
+
+.bttn{
+    margin-top: 2%;
+    border-radius: 40px;
+    padding: 10px 60px;
+    font-size: 60px;
+    box-shadow: 7px 9px 16px black;
+}
+
+
+.bttn:hover{
+    background-color: rgb(105, 136, 221);
+}
+
+
+

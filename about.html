@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>www.greenzone.com</title>
+<style>
+  :root{
+    --bg: linear-gradient(135deg,#6ab7ff,#a46bff);
+    --card-bg: rgba(255,255,255,0.95);
+    --accent: #5a2dff;
+    --muted: #445;
+    --radius: 12px;
+    --shadow: 0 12px 30px rgba(12,40,80,0.12);
+  }
+  *{box-sizing:border-box;
+    font-family:Inter, system-ui, Arial, sans-serif}
+
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--muted)}
+  .card{width:100%;max-width:900px;background:var(--card-bg);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  h1{margin:0;color:var(--accent);font-size:1.25rem}
+  p.lead{margin:6px 0 0;color:#556;font-size:0.96rem}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+  .section h2{margin:0 0 8px;font-size:1.05rem}
+  .muted{color:#556;font-size:0.95rem;line-height:1.45}
+  .small{font-size:0.88rem;color:#6b7280}
+  .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(180deg,#f3f4ff,#eef2ff);font-weight:600;color:var(--accent)}
+  .right{background:#fbfbff;padding:14px;border-radius:10px;border:1px solid rgba(90,45,255,0.06)}
+  a.link{color:var(--accent);text-decoration:none;font-weight:600}
+  footer{margin-top:18px;display:flex;justify-content:space-between;align-items:center}
+  .btn{display:inline-block;padding:10px 12px;border-radius:8px;background:var(--accent);color:white;text-decoration:none}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  table th, table td{padding:8px;border-bottom:1px solid rgba(0,0,0,0.06);text-align:left}
+  .changelog{margin-top:12px;background:#fff;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.03)}
+  @media(max-width:880px){.grid{grid-template-columns:1fr} .right{order:2}}
+</style>
+</head>
+<body>
+  <div class="card" role="main">
+    <header>
+      <div>
+        <h1>BMI & Vitamin Advisor</h1>
+        <p class="lead">A simple tool to calculate BMI, show category-based vitamin & mineral priorities, and provide RDA reference values.</p>
+      </div>
+      <div style="text-align:right">
+        <div class="pill">v1.0</div>
+        <div class="small" style="margin-top:8px">Updated: Dec 1, 2025</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="section">
+        <h2>About this app</h2>
+        <p class="muted">
+          The BMI & Vitamin Advisor calculates Body Mass Index (BMI) from your weight and height, interprets the BMI category (Underweight / Normal / Overweight / Obese),
+          and displays general vitamin and mineral suggestions appropriate for that category. The app also includes commonly referenced Recommended Daily Intake (RDA) values as a quick reference.
+        </p>
+
+        <h2 style="margin-top:16px">What is RDA?</h2>
+        <p class="muted">
+          <strong>RDA</strong> stands for <strong>Recommended Dietary Allowance</strong>. It represents the average daily level of intake sufficient to meet the nutrient requirements of nearly all (97–98%) healthy people in a particular life stage and gender group.
+          RDAs vary by age, sex, and physiological status (for example pregnancy). The RDA values shown in this app are intended as general reference only.
+        </p>
+
+        <h2 style="margin-top:16px">How to use</h2>
+        <ol class="muted">
+          <li>Open <a href="index.html" class="link">the main tool</a>, enter your age (≤100), weight, height and diet type.</li>
+          <li>Press <em>Calculate</em> to view BMI, category and vitamin/mineral suggestions.</li>
+          <li>Use the RDA table on the main page as a quick reference — consult official guidance for exact, age/sex-specific values.</li>
+        </ol>
+
+        <h2 style="margin-top:16px">Sources & further reading</h2>
+        <p class="muted">
+          The app is informed by general public health guidance and nutrition references. For authoritative & age/sex-specific RDAs and nutrient facts, consult:
+        </p>
+        <ul class="muted">
+          <li>National Institutes of Health — Office of Dietary Supplements (NIH ODS)</li>
+          <li>National Health Service (NHS) — Vitamins & minerals guidance</li>
+          <li>Local health authority recommendations (country-specific)</li>
+        </ul>
+
+        <h2 style="margin-top:16px">Changelog</h2>
+        <div class="changelog small">
+          <strong>v1.0</strong> — Single-file app, BMI calculator, vitamin/mineral suggestions, RDA reference table, English UI.<br>
+          <strong>Planned</strong> — Age/sex-specific RDA tables, dark mode, history chart, PDF export.
+        </div>
+      </main>
+
+      <aside class="right">
+        <h2>Quick facts</h2>
+        <p class="small"><strong>Full form:</strong> Recommended Dietary Allowance (RDA)</p>
+        <p class="small"><strong>Age limit in app:</strong> ≤ 100 years (user input validated on main page)</p>
+
+        <h2 style="margin-top:12px">Privacy & Disclaimer</h2>
+        <p class="small muted">
+          This app provides general educational information only. It is not a substitute for professional medical advice, diagnosis, or treatment.
+          Never ignore professional medical advice in seeking treatment because of something you accessed through this app.
+        </p>
+
+        <h2 style="margin-top:12px">Credits</h2>
+        <p class="small muted">
+          Built by <strong>Sonu</strong> . UI inspired by modern, minimal web design. Data references: public health agencies (NIH, NHS).
+        </p>
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <a href="index.html" class="btn" aria-label="Open main app">← Back to Home</a>
+          <a href="#" onclick="window.print();return false;" class="btn" style="background:#2b8aef">Print</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer style="margin-top:18px;display:flex;justify-content:space-between;align-items:center">
+      <div class="small">© <span id="year"></span> BMI & Vitamin Advisor</div>
+    </footer>
+  </div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

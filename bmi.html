@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BMI & Vitamin Advisor</title>
+
+<style>
+  :root{
+    --bg: linear-gradient(135deg,#6ab7ff,#a46bff);
+    --card-bg: rgba(255,255,255,0.98);
+    --accent: #5a2dff;
+    --muted: #445;
+    --radius: 12px;
+    --shadow: 0 12px 30px rgba(12,40,80,0.12);
+  }
+  *{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+  body{margin:0;background:var(--bg);min-height:100vh;padding:20px;display:flex;justify-content:center;align-items:flex-start}
+  
+  .card{
+    width:100%;max-width:700px;background:var(--card-bg);
+    border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)
+  }
+
+  h1{margin:0;color:var(--accent);font-size:1.4rem}
+  label{font-weight:600;color:#333;margin-top:10px;display:block}
+  input,select{
+    width:100%;padding:10px;margin-top:6px;border-radius:8px;
+    border:1px solid #ccc;font-size:1rem;
+  }
+  .btn{
+    margin-top:14px;display:block;width:100%;padding:12px;
+    border-radius:10px;border:none;background:var(--accent);
+    color:#fff;font-size:1rem;font-weight:600;cursor:pointer;
+  }
+
+  .result-box{
+    margin-top:20px;padding:15px;border-radius:10px;
+    background:#f5f3ff;border-left:5px solid var(--accent);
+  }
+  .vitamins{
+    margin-top:10px;background:#fff;border-radius:10px;
+    padding:12px;border:1px solid #eee;
+  }
+
+  /* RDA Table */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:18px;
+    background:white;
+  }
+  th,td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:center;
+    font-size:0.95rem;
+  }
+  th{
+    background:#eee;
+    font-weight:600;
+  }
+
+  .warning{
+    margin-top:12px;
+    font-size:0.9rem;
+    color:red;
+    font-weight:600;
+  }
+
+  .footer{text-align:center;margin-top:20px;font-size:0.9rem;color:#555}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  
+  <h1>BMI Calculator & Vitamin Advisor</h1>
+  <p style="color:#555;margin-top:4px">
+    Enter your details to check BMI and get vitamin suggestions.
+  </p>
+
+  <!-- INPUT FORM -->
+  <label>Age</label>
+  <input type="number" id="age" placeholder="Enter age (5–100)" />
+
+  <label>Weight (kg)</label>
+  <input type="number" id="weight" placeholder="Enter weight" />
+
+  <label>Height (cm)</label>
+  <input type="number" id="height" placeholder="Enter height" />
+
+  <label>Diet Type</label>
+  <select id="diet">
+    <option value="veg">Vegetarian</option>
+    <option value="nonveg">Non-Vegetarian</option>
+    <option value="vegan">Vegan</option>
+  </select>
+
+  <button class="btn" onclick="calcBMI()">Calculate BMI</button>
+
+  <!-- RESULT OUTPUT -->
+  <div id="output"></div>
+
+  <div class="footer">© <span id="year"></span> BMI & Vitamin Advisor</div>
+</div>
+
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function calcBMI(){
+    const age = +document.getElementById("age").value;
+    const wt  = +document.getElementById("weight").value;
+    const ht  = +document.getElementById("height").value;
+    const diet = document.getElementById("diet").value;
+
+    if(!age || !wt || !ht){
+      alert("Please enter all fields!");
+      return;
+    }
+
+    const bmi = (wt / ((ht/100)**2)).toFixed(1);
+    let category = "";
+    let vitamins = [];
+
+    if(bmi < 18.5){
+      category = "Underweight";
+      vitamins = [
+        "Vitamin A (for immunity)",
+        "Vitamin B12 (energy & nerves)",
+        "Vitamin D + Calcium (bone strength)",
+        "Iron (blood health)",
+        "Healthy fats: Omega-3"
+      ];
+    } 
+    else if(bmi < 25){
+      category = "Normal";
+      vitamins = [
+        "Vitamin C (antioxidant)",
+        "Vitamin D (bone + mood)",
+        "Vitamin B-complex (energy)",
+        "Magnesium (muscles & nerves)"
+      ];
+    } 
+    else if(bmi < 30){
+      category = "Overweight";
+      vitamins = [
+        "Vitamin D (metabolism support)",
+        "Vitamin B6 & B12 (energy balance)",
+        "Magnesium + Zinc (hormonal balance)",
+        "Omega-3 (fat balance)"
+      ];
+    }
+    else {
+      category = "Obese";
+      vitamins = [
+        "Vitamin D (weight support)",
+        "Vitamin B-complex (energy system)",
+        "Omega-3 (heart support)",
+        "Magnesium (insulin sensitivity)",
+        "Potassium (blood pressure)"
+      ];
+    }
+
+    // RDA Table HTML
+    const rdaTable = `
+      <h3 style="margin-top:20px;color:#333">Recommended Daily Allowance (RDA)</h3>
+      <table>
+        <tr><th>Vitamin</th><th>RDA per Day</th></tr>
+        <tr><td>Vitamin A</td><td>700–900 mcg</td></tr>
+        <tr><td>Vitamin B12</td><td>2.4 mcg</td></tr>
+        <tr><td>Vitamin C</td><td>65–90 mg</td></tr>
+        <tr><td>Vitamin D</td><td>600–800 IU</td></tr>
+        <tr><td>Vitamin E</td><td>15 mg</td></tr>
+        <tr><td>Calcium</td><td>1000–1200 mg</td></tr>
+        <tr><td>Magnesium</td><td>300–420 mg</td></tr>
+      </table>
+
+      <p class="warning">
+        Overdose should be taken only under doctor’s advice.
+      </p>
+    `;
+
+    // OUTPUT HTML
+    document.getElementById("output").innerHTML = `
+      <div class="result-box">
+        <strong>Your BMI:</strong> ${bmi}<br>
+        <strong>Category:</strong> ${category}
+      </div>
+
+      <div class="vitamins">
+        <strong>Recommended Vitamins:</strong>
+        <ul style="margin-top:8px">
+          ${vitamins.map(v => `<li>${v}</li>`).join("")}
+        </ul>
+      </div>
+
+      ${rdaTable}
+    `;
+  }
+</script>
+
+</body>
+</html>
